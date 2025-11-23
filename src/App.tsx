@@ -18,12 +18,16 @@ function App() {
     const saved = localStorage.getItem('theme');
     return (saved as Theme) || 'light';
   });
-  const [zoomLevel, setZoomLevel] = useState(1);
+  const [xAxisDomain, setXAxisDomain] = useState<[number, number] | undefined>(undefined);
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark');
     localStorage.setItem('theme', theme);
   }, [theme]);
+
+  useEffect(() => {
+    setXAxisDomain(undefined);
+  }, [timeRange]);
 
   const processedData = useMemo(() => {
     return processData(
@@ -50,34 +54,57 @@ function App() {
   };
 
   const handleZoomIn = () => {
-    setZoomLevel((prev) => Math.min(prev + 0.1, 2));
+    if (!xAxisDomain) {
+      const dataLength = processedData.length;
+      const center = Math.floor(dataLength / 2);
+      const range = Math.max(10, Math.floor(dataLength * 0.3));
+      setXAxisDomain([Math.max(0, center - range), Math.min(dataLength - 1, center + range)]);
+    } else {
+      const [start, end] = xAxisDomain;
+      const center = (start + end) / 2;
+      const range = (end - start) * 0.7;
+      setXAxisDomain([Math.max(0, Math.floor(center - range / 2)), Math.min(processedData.length - 1, Math.ceil(center + range / 2))]);
+    }
   };
 
   const handleZoomOut = () => {
-    setZoomLevel((prev) => Math.max(prev - 0.1, 0.5));
+    if (!xAxisDomain) return;
+    const [start, end] = xAxisDomain;
+    const center = (start + end) / 2;
+    const range = (end - start) * 1.4;
+    const newStart = Math.max(0, Math.floor(center - range / 2));
+    const newEnd = Math.min(processedData.length - 1, Math.ceil(center + range / 2));
+    
+    if (newEnd - newStart >= processedData.length - 1) {
+      setXAxisDomain(undefined);
+    } else {
+      setXAxisDomain([newStart, newEnd]);
+    }
   };
 
   const handleResetZoom = () => {
-    setZoomLevel(1);
+    setXAxisDomain(undefined);
   };
 
   const handleExport = () => {
     exportChartToPNG(chartRef);
   };
 
-  const filteredData = processedData.map((point) => {
-    const filtered: typeof point = { date: point.date, fullDate: point.fullDate };
-    selectedVariations.forEach((variation) => {
-      filtered[variation] = point[variation];
+  const filteredData = useMemo(() => {
+    return processedData.map((point) => {
+      const filtered: typeof point = { date: point.date, fullDate: point.fullDate };
+      selectedVariations.forEach((variation) => {
+        filtered[variation] = point[variation];
+      });
+      return filtered;
     });
-    return filtered;
-  });
+  }, [processedData, selectedVariations]);
 
   return (
     <div className={`min-h-screen bg-gray-50 dark:bg-gray-900 transition-colors duration-200 ${theme === 'dark' ? 'dark' : ''}`}>
       <div className="w-full mx-auto px-3 sm:px-4 py-4 sm:py-6" style={{ maxWidth: '1300px', minWidth: '671px' }}>
         <header className="mb-4 sm:mb-6">
-          <h1 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">Group 13998</h1>
+          <h1 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">A/B test statistics</h1>
         </header>
         
         <Controls
@@ -96,12 +123,8 @@ function App() {
           onResetZoom={handleResetZoom}
         />
 
-        <div 
-          ref={chartRef} 
-          className="mt-4 sm:mt-6 bg-white dark:bg-gray-800 rounded-lg shadow-lg p-2 sm:p-4"
-          style={{ height: `${500 * zoomLevel}px`, minHeight: '400px', maxHeight: '1000px' }}
-        >
-          <div style={{ width: '100%', height: '100%' }}>
+        <div className="mt-4 sm:mt-6 bg-white dark:bg-gray-800 rounded-lg shadow-lg p-2 sm:p-4" style={{ height: '500px', minHeight: '400px' }}>
+          <div ref={chartRef} style={{ width: '100%', height: '100%' }}>
             <Chart
               data={filteredData}
               selectedVariations={selectedVariations}
@@ -109,6 +132,8 @@ function App() {
               lineStyle={lineStyle}
               theme={theme}
               yAxisDomain={yAxisDomain}
+              xAxisDomain={xAxisDomain}
+              onZoomChange={setXAxisDomain}
             />
           </div>
         </div>

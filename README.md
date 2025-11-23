@@ -1,128 +1,131 @@
 # A/B Test Statistics Chart
 
-Интерактивный график для визуализации статистики A/B тестов с возможностью отображения конверсий в процентах.
+Interactive line chart for visualizing A/B test statistics with conversion rate display.
 
-## 🚀 Демо
+## 🚀 Demo
 
-Проект опубликован на GitHub Pages. После деплоя будет доступен по адресу: `https://your-username.github.io/kameloon/`
+The project is published on GitHub Pages. After deployment, it will be available at: `https://your-username.github.io/kameleoon/`
 
-**Примечание:** Замените `your-username` на ваш GitHub username в `vite.config.ts` (параметр `base`) и в URL.
+**Note:** Replace `your-username` with your GitHub username in `vite.config.ts` (the `base` parameter) and in the URL.
 
-## 📋 Особенности
+## 📋 Features
 
-### Основные функции:
-- ✅ График конверсий (conversionRate) для всех вариаций в процентах
-- ✅ Интерактивный tooltip с вертикальной линией при наведении
-- ✅ Минимум одна вариация всегда выбрана
-- ✅ Автоматическая адаптация осей X и Y при переключении вариаций
-- ✅ Все значения отображаются в процентах
-- ✅ Адаптивный дизайн для экранов от 671px до 1300px
-- ✅ Селектор вариаций (чекбоксы)
-- ✅ Переключение между дневным и недельным периодом
+### Core Features:
+- ✅ Conversion rate (conversionRate) chart for all variations as percentages
+- ✅ Interactive tooltip with vertical line on hover
+- ✅ At least one variation must always be selected
+- ✅ Automatic X and Y axis adaptation when toggling variations
+- ✅ All values displayed as percentages
+- ✅ Responsive design for screens from 671px to 1300px
+- ✅ Variation selector (checkboxes)
+- ✅ Toggle between daily and weekly periods
 
-### Бонусные функции:
-- ✅ Zoom / Reset zoom
-- ✅ Селектор стиля линии (Line, Smooth, Area)
-- ✅ Переключение светлой/темной темы
-- ✅ Экспорт графика в PNG
+### Bonus Features:
+- ✅ Zoom / Reset zoom (works only when Period = Day)
+- ✅ Line style selector (Line, Smooth, Area)
+- ✅ Light / Dark theme toggle
+- ✅ Export chart to PNG
 
-## 🛠 Технологии
+## 🛠 Tech Stack
 
-- **React 18** - UI библиотека
-- **TypeScript** - типизация
-- **Recharts 2.10.3** - библиотека для визуализации графиков
-- **Tailwind CSS 3.3.6** - стилизация компонентов
-- **Vite 5** - сборщик проекта
-- **date-fns 2.30.0** - работа с датами
+- **React 18** - UI library
+- **TypeScript** - type safety
+- **Recharts 2.10.3** - chart visualization library
+- **Tailwind CSS 3.3.6** - component styling
+- **Vite 5** - build tool
+- **date-fns 2.30.0** - date manipulation
 
-## 📦 Установка и запуск
+## 📦 Installation and Setup
 
-### Предварительные требования
+### Prerequisites
 - Node.js 16+ 
-- npm или yarn
+- npm or yarn
 
-### Локальная установка
+### Local Installation
 
-1. Клонируйте репозиторий:
+1. Clone the repository:
 ```bash
-git clone https://github.com/your-username/kameloon.git
-cd kameloon
+git clone https://github.com/your-username/kameleoon.git
+cd kameleoon
 ```
 
-2. Установите зависимости:
+2. Install dependencies:
 ```bash
 npm install
 ```
 
-3. Запустите dev-сервер:
+3. Start the dev server:
 ```bash
 npm run dev
 ```
 
-Приложение будет доступно по адресу `http://localhost:5173`
+The application will be available at `http://localhost:5173`
 
-### Сборка для продакшена
+### Production Build
 
 ```bash
 npm run build
 ```
 
-Собранные файлы будут в папке `dist/`
+Built files will be in the `dist/` folder
 
-### Предпросмотр продакшен-сборки
+### Preview Production Build
 
 ```bash
 npm run preview
 ```
 
-## 📁 Структура проекта
+## 📁 Project Structure
 
 ```
-kameloon/
-├── data.json              # Данные для графика
+kameleoon/
+├── data.json              # Chart data
 ├── src/
 │   ├── components/
-│   │   ├── Chart.tsx      # Компонент графика
-│   │   ├── Controls.tsx   # Компонент управления
-│   │   └── CustomTooltip.tsx # Кастомный tooltip
+│   │   ├── Chart.tsx      # Chart component
+│   │   ├── Controls.tsx   # Controls component
+│   │   └── CustomTooltip.tsx # Custom tooltip
 │   ├── utils/
-│   │   └── dataProcessor.ts # Обработка данных
-│   ├── types.ts           # TypeScript типы
-│   ├── App.tsx            # Главный компонент
-│   ├── main.tsx           # Точка входа
-│   └── index.css          # Глобальные стили
+│   │   └── dataProcessor.ts # Data processing
+│   ├── types.ts           # TypeScript types
+│   ├── App.tsx            # Main component
+│   ├── main.tsx           # Entry point
+│   └── index.css          # Global styles
 ├── package.json
 ├── vite.config.ts
 ├── tailwind.config.js
 └── README.md
 ```
 
-## 🎨 Использование
+## 🎨 Usage
 
-### Выбор вариаций
-Используйте чекбоксы для выбора вариаций, которые хотите отобразить на графике. Минимум одна вариация должна быть выбрана.
+### Variation Selection
+Use checkboxes to select variations you want to display on the chart. At least one variation must be selected.
 
-### Переключение периода
-Выберите "День" или "Неделя" для агрегации данных.
+### Period Toggle
+Select "Day" or "Week" to aggregate data.
 
-### Стили линий
-- **Line** - обычные прямые линии
-- **Smooth** - плавные изогнутые линии
-- **Area** - области под линиями
+### Line Styles
+- **Line** - straight lines
+- **Smooth** - curved smooth lines
+- **Area** - filled areas under lines
 
 ### Zoom
-- Используйте кнопки ➕ и ➖ для увеличения/уменьшения
-- Кнопка 🔄 сбрасывает масштаб
+- **Works only when Period = Day**
+- Use ➕ and ➖ buttons to zoom in/out
+- 🔄 button resets zoom
+- Mouse wheel scrolling for zoom (scroll up - zoom in, scroll down - zoom out)
+- After zooming, you can pan the chart left-right by holding left mouse button and dragging
 
-### Тема
-Переключайте между светлой и темной темой кнопкой 🌙/☀️
+### Theme
+Toggle between light and dark theme using the 🌙/☀️ button
 
-### Экспорт
-Нажмите "📥 Экспорт PNG" для сохранения текущего графика в PNG формате.
+### Export
+Click "📥 Export PNG" to save the current chart as PNG.
 
-## 📊 Формат данных
+## 📊 Data Format
 
-Данные должны быть в формате JSON:
+Data should be in JSON format:
 
 ```json
 {
@@ -141,26 +144,25 @@ kameloon/
 }
 ```
 
-Конверсия рассчитывается по формуле:
+Conversion rate is calculated using the formula:
 ```
 conversionRate = (conversions / visits) * 100
 ```
 
-## 🎯 Реализованные требования
+## 🎯 Implemented Requirements
 
 - ✅ React + TypeScript
-- ✅ Recharts для визуализации
-- ✅ Tailwind CSS для стилизации
-- ✅ Адаптивный дизайн (671px - 1300px)
-- ✅ Все основные функции
-- ✅ Все бонусные функции
-- ✅ Публикация на GitHub Pages
+- ✅ Recharts for visualization
+- ✅ Tailwind CSS for styling
+- ✅ Responsive design (671px - 1300px)
+- ✅ All core features
+- ✅ All bonus features
+- ✅ GitHub Pages deployment
 
-## 📝 Лицензия
+## 📝 License
 
 MIT
 
-## 👤 Автор
+## 👤 Author
 
-Создано для тестового задания Kameloon
-
+Created for Kameloon test assignment

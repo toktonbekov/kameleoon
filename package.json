@@ -1,5 +1,5 @@
 {
-  "name": "kameloon-ab-test-chart",
+  "name": "kameleoon-ab-test-chart",
   "version": "1.0.0",
   "description": "Interactive Line Chart for A/B Test Statistics",
   "type": "module",
