@@ -4,13 +4,23 @@ Interactive line chart for visualizing A/B test statistics with conversion rate 
 
 ## 🚀 Demo
 
-The project is published on GitHub Pages. After deployment, it will be available at: `https://your-username.github.io/kameleoon/`
+The project can be published on GitHub Pages. After deployment, it will be available at: `https://your-username.github.io/kameleoon/`
+
+**What is GitHub Pages?** It's a free hosting service from GitHub that allows you to publish static websites directly from your repository. This creates a "live demo" - a working version of your application that anyone can access via a URL in their browser.
 
 **Note:** Replace `your-username` with your GitHub username in `vite.config.ts` (the `base` parameter) and in the URL.
 
 ## 📋 Features
 
-### Core Features:
+### Chosen Visualization Library
+**Recharts 2.10.3** - A composable charting library built on React components. Chosen for its:
+- Easy integration with React
+- Rich set of chart components
+- Customizable styling
+- Built-in interactivity (tooltips, animations)
+- TypeScript support
+
+### Implemented Features:
 - ✅ Conversion rate (conversionRate) chart for all variations as percentages
 - ✅ Interactive tooltip with vertical line on hover
 - ✅ At least one variation must always be selected
@@ -18,10 +28,13 @@ The project is published on GitHub Pages. After deployment, it will be available
 - ✅ All values displayed as percentages
 - ✅ Responsive design for screens from 671px to 1300px
 - ✅ Variation selector (checkboxes)
-- ✅ Toggle between daily and weekly periods
+- ✅ Toggle between daily and weekly periods (Day / Week selector)
 
 ### Bonus Features:
 - ✅ Zoom / Reset zoom (works only when Period = Day)
+  - Zoom in/out buttons
+  - Mouse wheel zoom
+  - Pan (drag left-right after zooming)
 - ✅ Line style selector (Line, Smooth, Area)
 - ✅ Light / Dark theme toggle
 - ✅ Export chart to PNG
@@ -35,13 +48,13 @@ The project is published on GitHub Pages. After deployment, it will be available
 - **Vite 5** - build tool
 - **date-fns 2.30.0** - date manipulation
 
-## 📦 Installation and Setup
+## 📦 Local Setup Instructions
 
 ### Prerequisites
 - Node.js 16+ 
 - npm or yarn
 
-### Local Installation
+### Installation Steps
 
 1. Clone the repository:
 ```bash
@@ -54,26 +67,31 @@ cd kameleoon
 npm install
 ```
 
-3. Start the dev server:
+3. Start the development server:
 ```bash
 npm run dev
 ```
 
 The application will be available at `http://localhost:5173`
 
-### Production Build
+### Additional Commands
 
+**Build for production:**
 ```bash
 npm run build
 ```
-
 Built files will be in the `dist/` folder
 
-### Preview Production Build
-
+**Preview production build:**
 ```bash
 npm run preview
 ```
+
+**Deploy to GitHub Pages:**
+```bash
+npm run deploy
+```
+This will build the project and publish it to GitHub Pages at `https://your-username.github.io/kameleoon/`
 
 ## 📁 Project Structure
 
@@ -165,4 +183,4 @@ MIT
 
 ## 👤 Author
 
-Created for Kameloon test assignment
+Created for Kameleoon test assignment
